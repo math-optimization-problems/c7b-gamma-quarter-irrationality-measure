@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Gamma676Challenge",
+  "solution_module": "Gamma676Solution",
+  "theorem_names": [
+    "GammaQuarter676.main"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

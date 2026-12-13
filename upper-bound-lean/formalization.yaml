@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Table-Free Effective Irrationality Measure for Gamma(1/4) (C_7b <= 676,192,086,804,691,384,797)"
+  description: >-
+    Lean 4.37.0-rc1 + Mathlib formalization establishing the unconditional,
+    table-free irrationality exponent upper bound mu(Gamma(1/4)) <= J :=
+    676,192,086,804,691,384,797 (< 6.762 * 10^20) for teorth/optimizationproblems
+    constant 7b. For logarithmic height h = log max(|p|, q) >= 10^6, it also
+    establishes the explicit per-fraction inequality |Gamma(1/4) - p/q| > exp(-J * h). Adapts the table-free
+    clipped-disk uniform law of Basu (2026, PALOMAR-2026-11-29-000123),
+    importing the unmodified analytic elliptic-period and uniform-disk core of
+    prajaybasu/gamma-measure (rev 8ffad0435afe6242861db27f26575a1fe916c532) as a
+    pinned Lake dependency and proving retuned square-lattice disk parameters
+    (M_c = 30, W_c = 38, l10 = 37, r10 = 18, beta = 52, T = 9, T_MIN = 60,
+    degreeCap676 = 5.8 * 10^10, slopeFactor676 = 14171, slopeCap676 = 3412929469,
+    m = 35031503171) in GammaQuarter676.lean using only standard axioms
+    [propext, Quot.sound, Classical.choice].
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J82"
+    - "11J85"
+    - "33B15"
+
+sources:
+  - title: "Effective irrationality measures for Gamma(1/4) and Gamma(1/3)"
+    authors:
+      - "Prajay Basu"
+    id: "doi:10.5281/zenodo.24656894"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24656894"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [Bas2026] proving mu(Gamma(1/4)) <=
+      909,688,988,913,294,915,201 (Theorem 2, table-free) and <=
+      701,934,971,139,715,373,915* (Theorem 1, 454-cell table). This repository
+      imports the unmodified analytic elliptic-period, canonical-product,
+      Rosser-Schoenfeld, Diaz s = 3 root separation, and Scalar interval core of
+      prajaybasu/gamma-measure via pinned Lake dependency, and newly proves in
+      GammaQuarter676.lean a retuned single closed-form square-lattice uniform
+      disk law lowering the unconditional table-free bound for Gamma(1/4) to
+      676,192,086,804,691,384,797 (< 6.762 * 10^20).
+  - title: "Irrationality measures for Gamma(1/4) and Gamma(1/3)"
+    authors:
+      - "David Niedbala Giraudin"
+    id: "arxiv:2611.01711"
+    type: "paper"
+    location: "arXiv:2611.01711 (1 November 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior effective bound mu(Gamma(1/4)) <= 3.24 * 10^26 for h >= 5.4 * 10^7 ([Gir2026])."
+  - title: "D'une mesure d'approximation simultanee a une mesure d'irrationalite : le cas de Gamma(1/4) et Gamma(1/3)"
+    authors:
+      - "Sylvain Bruiltet"
+    id: "doi:10.4064/aa104-3-3"
+    type: "paper"
+    location: "Acta Arithmetica 104 (2002), no. 3, 243-281"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical effective bound mu(Gamma(1/4)) <= 10^143 for h >= 10^75 ([Bru2002])."
+  - title: "Optimization Problems: Constant 7b (Irrationality measure of Gamma(1/4))"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/7b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/7b.md"
+    relationship: "background"
+    note: "Public leaderboard tracking upper and lower bounds for the irrationality measure of Gamma(1/4)."
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-29-000123"
+    relationship: "builds-on"
+    note: >-
+      Imports prajaybasu/gamma-measure at commit 8ffad0435afe6242861db27f26575a1fe916c532
+      as a pinned Lake dependency and sharpens the table-free square-lattice
+      uniform-disk bound for Gamma(1/4) from 909,688,988,913,294,915,201 to
+      676,192,086,804,691,384,797.
+
+status:
+  scope: >-
+    Proves GammaQuarter676.main in Lean 4.37.0-rc1 + Mathlib with zero sorry
+    outside Gamma676Challenge.lean and only standard axioms [propext, Quot.sound,
+    Classical.choice]. Improves Gamma(1/4) only (not Gamma(1/3)).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "GammaQuarter676.main"
+      file: "Gamma676Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical search over the Basu (2026) clipped-disk framework
+        identified the retuned square-lattice parameters (M_c = 30, W_c = 38,
+        T_MIN = 60) and degree-uniform rational margins yielding
+        J = 676,192,086,804,691,384,797 (outside the trusted base; every
+        inequality is checked inside Lean 4.37.0-rc1). AI assistance drafted
+        and structured GammaQuarter676.lean and Gamma676Solution.lean over the
+        pinned prajaybasu/gamma-measure analytic core (using decide +kernel,
+        decide, norm_num, ring, positivity, linarith, nlinarith, omega,
+        field_simp, and simp).
+
+fidelity:
+  divergences: >-
+    Gamma676Challenge.lean states the eventual denominator bound, irrationality exponent
+    supremum bound, and effective height bound at h >= 10^6 purely in Mathlib
+    vocabulary for Real.Gamma (1 / 4), matching the Gamma(1/4) statement format
+    of PALOMAR-2026-11-29-000123. Limitation: proves an upper bound for
+    Gamma(1/4) only (not Gamma(1/3)) and does not determine the exact
+    irrationality measure of Gamma(1/4).
+
+alignment:
+  namespace: "GammaQuarter676"
+  statements:
+    - source: "teorth/optimizationproblems constant 7b (irrationality measure of Gamma(1/4) <= 676,192,086,804,691,384,797)"
+      lean: "GammaQuarter676.main"
+      module: "Gamma676Solution"
+      status: "proved"
+      note: "Proves all three effective irrationality bounds for Real.Gamma (1 / 4) with J = 676192086804691384797."
+    - source: "Retuned square-lattice clipped-disk uniform margins over Basu (2026) analytic core"
+      lean: "GammaMeasure.Quarter676.uniform_margins676"
+      module: "GammaQuarter676"
+      status: "proved"
+      note: "Verifies clipped-disk geometry and degree-normalized budget inequalities for 1 <= d <= 5.8 * 10^10."
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Uses distinct local module names (Gamma676Challenge, Gamma676Solution) to
+    avoid import ambiguity with gamma_measure; builds cleanly under Lean
+    4.37.0-rc1 with standard axioms [propext, Classical.choice, Quot.sound]
+    only. No independent human or third-party referee report accompanies this formalization.
+
+acknowledgements: >-
+  Builds via pinned MIT dependency on prajaybasu/gamma-measure
+  (PALOMAR-2026-11-29-000123, rev 8ffad0435afe6242861db27f26575a1fe916c532) by
+  Prajay Basu and its upstream Lean 4 / Mathlib adaptations.

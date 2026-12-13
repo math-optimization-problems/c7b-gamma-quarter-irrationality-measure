@@ -1,0 +1,33 @@
+name = "gamma_quarter_676"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Gamma676Challenge", "GammaQuarter676", "Gamma676Solution", "AxiomAudit"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[require]]
+name = "gamma_measure"
+git = "https://github.com/prajaybasu/gamma-measure.git"
+rev = "8ffad0435afe6242861db27f26575a1fe916c532"
+
+[[lean_lib]]
+name = "Gamma676Challenge"
+
+[[lean_lib]]
+name = "Gamma676Solution"
+
+[[lean_lib]]
+name = "AxiomAudit"
+
+[[lean_lib]]
+name = "GammaQuarter676"
